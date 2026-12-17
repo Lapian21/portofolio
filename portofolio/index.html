@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faris Cardamon (Kār-e sādeh) — Portofolio Cover Lagu</title>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans (sesuai DESIGN.md) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Supabase JS Client v2 (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body id="public-page">
+  <!-- A. Navigation Bar -->
+  <header id="main-navbar" class="site-header">
+    <div class="container navbar-inner">
+      <div class="navbar-left">
+        <a id="brand-mark-link" href="#hero-section" class="brand-mark" aria-label="Beranda Kār-e sādeh">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="18" r="17" stroke="#1C1C1C" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="13.5" stroke="#D98236" stroke-width="1" stroke-dasharray="2 2" />
+            <text x="18" y="22" text-anchor="middle" fill="#1C1C1C" font-family="Playfair Display, Georgia, serif" font-size="13" font-weight="700">KS</text>
+          </svg>
+        </a>
+
+        <nav id="primary-nav" class="nav-menu" aria-label="Navigasi utama">
+          <a href="#about-section" class="nav-link active">About Me</a>
+          <a href="#pillars-section" class="nav-link">3 Pilar</a>
+          <a href="#portfolio-section" class="nav-link">Portfolio</a>
+          <a href="#manifesto-section" class="nav-link">Manifesto</a>
+        </nav>
+      </div>
+
+      <div class="navbar-right">
+        <a
+          id="nav-cta-link"
+          class="btn btn-primary"
+          href="https://github.com/Lapian21"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="public-main">
+    <!-- B. Hero Section (Asymmetric 45% / 55% Split) -->
+    <section id="hero-section" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p id="owner-role" class="eyebrow-tag">Kār-e sādeh &bull; Pekerjaan Mudah</p>
+          <h1 id="owner-name" class="hero-title">
+            Faris<br />Cardamon
+          </h1>
+          <p id="owner-hook" class="hero-hook">
+            "Saya adalah Kār-e sādeh, siswa RPL yang suka bernyanyi, bermain gitar dan sedang melatih diri membangun web/aplikasi yang rapi dan bermanfaat."
+          </p>
+
+          <div id="social-links" class="social-links">
+            <a
+              id="github-link"
+              class="btn btn-primary"
+              href="https://github.com/Lapian21"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub &mdash; Lapian21
+            </a>
+            <a
+              id="social-handle-link"
+              class="btn btn-outline"
+              href="https://instagram.com/kebabdagigonta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @kebabdagigonta
+            </a>
+          </div>
+
+          <!-- Key Metrics Row -->
+          <div id="hero-metrics" class="hero-metrics">
+            <div class="metric-item">
+              <span id="metric-cover-count" class="metric-value">3</span>
+              <span class="metric-label">Cover Lagu</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">3 Pilar</span>
+              <span class="metric-label">Fokus Eksplorasi</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">SMK RPL</span>
+              <span class="metric-label">Web &amp; Aplikasi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-wrap">
+            <img
+              id="hero-photo"
+              class="hero-image editorial-photo"
+              src="https://images.unsplash.com/photo-1794091626986-dcdd0f774cf6?fm=jpg&q=60&w=1000&auto=format&fit=crop"
+              alt="Bermain gitar akustik dalam cahaya hangat keemasan"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x540/FAF8F5/1C1C1C?text=Cover+Lagu+%26+Gitar+Akustik';"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Biography / About Me Section (Asymmetric 50% / 50% Split + Vertical Tag) -->
+    <section id="about-section" class="editorial-section about-section">
+      <div class="container about-grid">
+        <div class="about-narrative-wrap">
+          <span class="vertical-tag" aria-hidden="true">ABOUT ME</span>
+          <div class="about-copy-block">
+            <h2 id="about-heading" class="section-title">Membuat Yang Rumit Menjadi Sederhana</h2>
+            <p class="bio-paragraph">
+              Saya mengenal diri saya sebagai <strong>Kār-e sādeh</strong>, yang berarti pekerjaan mudah. Sebagai siswa RPL, saya senang mengurai masalah yang terasa rumit menjadi sistem web dan aplikasi yang rapi, sederhana, serta mudah digunakan.
+            </p>
+            <p class="bio-paragraph">
+              Di luar baris kode, saya melepas penat dengan bernyanyi dan bermain gitar. Walau suara dan petikan gitar saya masih terus diasah, setiap sesi cover lagu adalah ruang bagi saya untuk menikmati proses, bereksplorasi, dan mencatat progres diri.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-visual">
+          <img
+            id="about-photo"
+            class="about-image editorial-photo"
+            src="https://images.unsplash.com/photo-1784071478441-ee583755c05b?fm=jpg&q=60&w=1000&auto=format&fit=crop"
+            alt="Gitar akustik di bawah cahaya matahari hangat"
+            onerror="this.onerror=null;this.src='https://placehold.co/700x520/FAF8F5/1C1C1C?text=K%C4%81r-e+s%C4%81deh';"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Section 3 Pilar (Grid 3 Kolom Statis) -->
+    <section id="pillars-section" class="editorial-section section-subtle">
+      <div class="container">
+        <div class="section-heading-row">
+          <span class="eyebrow-tag">Kompas Persona</span>
+          <h2 id="pillars-heading" class="section-title">3 Pilar Minat &amp; Keahlian</h2>
+        </div>
+
+        <div id="pillars-grid" class="grid-3">
+          <article id="pillar-1" class="card pillar-card">
+            <span class="pillar-label">Pilar 01</span>
+            <h3>Dampak AI terhadap Software Engineering</h3>
+            <p>
+              Penasaran bagaimana AI membantu para pelajar RPL memahami konsep, memecahkan masalah, dan menulis kode dengan lebih terstruktur.
+            </p>
+          </article>
+
+          <article id="pillar-2" class="card pillar-card">
+            <span class="pillar-label">Pilar 02</span>
+            <h3>Bernyanyi &amp; Bermain Gitar</h3>
+            <p>
+              Di luar jam pelajaran, saya me-refresh pikiran dengan bernyanyi dan bermain gitar. Masih terus berlatih agar lebih enak didengar, dan tetap menikmati setiap prosesnya.
+            </p>
+          </article>
+
+          <article id="pillar-3" class="card pillar-card">
+            <span class="pillar-label">Pilar 03</span>
+            <h3>Eksplorasi, Mencatat &amp; Memahami</h3>
+            <p>
+              Lebih banyak melakukan eksplorasi langsung, mencatat hasil temuan, dan berusaha memahami materi secara mendalam daripada sekadar menghafal.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Galeri / Daftar Konten Dinamis (Read Only) -->
+    <section id="portfolio-section" class="editorial-section">
+      <div class="container">
+        <div class="section-heading-row">
+          <span class="eyebrow-tag">Karya &amp; Catatan</span>
+          <h2 id="portfolio-heading" class="section-title">Galeri Cover Lagu</h2>
+          <p class="section-subtitle">
+            Dokumentasi latihan vokal, petikan gitar akustik, dan catatan progres bermusik pribadi.
+          </p>
+        </div>
+
+        <div id="portfolio-grid" class="grid-3" aria-live="polite">
+          <!-- Kartu portofolio dirender oleh app.js -->
+        </div>
+        <p id="portfolio-empty" class="empty-state hidden">
+          Belum ada karya cover lagu yang ditampilkan.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. Section Penutup / Manifesto -->
+    <section id="manifesto-section" class="editorial-section manifesto-section">
+      <div class="container">
+        <div class="manifesto-inner">
+          <span class="vertical-tag" aria-hidden="true">PRINSIP</span>
+          <blockquote id="manifesto-quote" class="manifesto-box">
+            "Jangan melihat progres orang lain, fokus pada progres diri sendiri."
+          </blockquote>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. Footer -->
+  <footer id="main-footer" class="site-footer">
+    <div class="container footer-inner">
+      <p id="copyright-text">&copy; 2026 Faris Cardamon (Kār-e sādeh). Dibuat dengan HTML, CSS, dan Vanilla JS.</p>
+      <a id="admin-login-link" class="footer-admin-link" href="admin.html">Admin Login</a>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Konten -->
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-content-box" class="modal-dialog">
+      <button id="close-modal-btn" class="modal-close" type="button" aria-label="Tutup modal">&times;</button>
+      <img
+        id="modal-image"
+        class="modal-image editorial-photo"
+        src="https://placehold.co/600x400"
+        alt="Sampul karya"
+      />
+      <div class="modal-body-wrap">
+        <span id="modal-category" class="eyebrow-tag">Kategori</span>
+        <h3 id="modal-title" class="modal-title">Judul Karya</h3>
+        <p id="modal-date" class="modal-date"></p>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

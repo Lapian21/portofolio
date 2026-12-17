@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Mini CMS — Portofolio Faris Cardamon</title>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans (sesuai DESIGN.md) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Supabase JS Client v2 (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body id="admin-page">
+  <header id="admin-navbar" class="site-header">
+    <div class="container navbar-inner">
+      <div class="navbar-left">
+        <a href="index.html" class="brand-mark" aria-label="Kembali ke Portofolio">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="18" r="17" stroke="#1C1C1C" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="13.5" stroke="#D98236" stroke-width="1" stroke-dasharray="2 2" />
+            <text x="18" y="22" text-anchor="middle" fill="#1C1C1C" font-family="Playfair Display, Georgia, serif" font-size="13" font-weight="700">KS</text>
+          </svg>
+        </a>
+        <span class="nav-link active">Mini CMS &bull; Kār-e sādeh</span>
+      </div>
+      <div class="navbar-right">
+        <a href="index.html" class="nav-link">Halaman Publik</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="admin-main" class="container admin-main">
+    <!-- Section Login (Tampil jika BELUM login) -->
+    <section id="login-section" class="auth-wrapper">
+      <div class="card auth-card">
+        <span class="eyebrow-tag">Autentikasi Admin</span>
+        <h1 id="login-heading" class="auth-title">Admin Login</h1>
+        <p class="auth-subtitle">Masuk untuk mengelola galeri cover lagu pada Mini CMS.</p>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input
+              id="login-email"
+              type="email"
+              name="email"
+              placeholder="admin@karesadeh.local"
+              required
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              name="password"
+              placeholder="Masukkan password"
+              required
+              autocomplete="current-password"
+            />
+          </div>
+
+          <p id="login-error" class="form-feedback error hidden" role="alert"></p>
+
+          <button id="login-submit-btn" type="submit" class="btn btn-primary btn-full">
+            Masuk ke Dashboard
+          </button>
+        </form>
+
+        <p id="demo-login-hint" class="demo-hint">
+          Gunakan akun admin yang terdaftar pada Supabase Authentication (atau email &amp; password apa saja jika mode lokal dummy aktif).
+        </p>
+
+        <div class="auth-footer">
+          <a id="login-back-link" href="index.html">&larr; Kembali ke Portofolio Publik</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Mini CMS (Tampil HANYA jika SUDAH login) -->
+    <section id="cms-dashboard" class="hidden">
+      <header id="admin-header" class="admin-header">
+        <div>
+          <span class="eyebrow-tag">Mini CMS</span>
+          <h1 id="dashboard-heading" class="section-title">Dashboard Portofolio Cover Lagu</h1>
+        </div>
+        <div class="admin-actions">
+          <a id="back-to-public-link" class="btn btn-outline" href="index.html">Lihat Halaman Publik</a>
+          <button id="logout-btn" type="button" class="btn btn-danger">Logout</button>
+        </div>
+      </header>
+
+      <!-- Form Tambah Konten (Create) -->
+      <section id="add-content-section" class="card admin-panel">
+        <span class="eyebrow-tag">Publikasi Baru</span>
+        <h2 id="add-content-heading" class="admin-panel-title">Tambah Cover Lagu Baru</h2>
+        <form id="add-content-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="input-title">Judul Karya *</label>
+              <input
+                id="input-title"
+                type="text"
+                name="title"
+                placeholder="Contoh: Ruang Rindu — Cover Gitar Akustik"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="input-category">Kategori *</label>
+              <input
+                id="input-category"
+                type="text"
+                name="category"
+                placeholder="Contoh: Akustik / Fingerstyle / Vokal & Gitar"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-image-url">URL Gambar Sampul (Opsional)</label>
+            <input
+              id="input-image-url"
+              type="url"
+              name="image_url"
+              placeholder="https://... (kosongkan untuk menggunakan placeholder otomatis)"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="input-summary">Ringkasan Singkat *</label>
+            <input
+              id="input-summary"
+              type="text"
+              name="summary"
+              placeholder="Ringkasan singkat 1-2 kalimat untuk kartu galeri"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="input-content">Isi Lengkap / Catatan Eksplorasi *</label>
+            <textarea
+              id="input-content"
+              name="content"
+              rows="5"
+              placeholder="Tuliskan cerita latihan, progres chord, atau catatan di balik cover lagu ini..."
+              required
+            ></textarea>
+          </div>
+
+          <p id="form-status-msg" class="form-feedback hidden" role="status"></p>
+
+          <button id="add-content-btn" type="submit" class="btn btn-primary">
+            Simpan Konten
+          </button>
+        </form>
+      </section>
+
+      <!-- Daftar Kelola & Hapus Konten (Read & Delete) -->
+      <section id="manage-content-section" class="card admin-panel">
+        <span class="eyebrow-tag">Manajemen Konten</span>
+        <h2 id="manage-content-heading" class="admin-panel-title">Daftar Konten Terpublikasi</h2>
+        <div class="table-responsive">
+          <table id="admin-content-table" class="admin-table">
+            <thead>
+              <tr>
+                <th>Judul</th>
+                <th>Kategori</th>
+                <th>Ringkasan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="admin-content-list">
+              <!-- Baris konten dirender oleh app.js -->
+            </tbody>
+          </table>
+        </div>
+        <p id="admin-empty-state" class="empty-state hidden">
+          Belum ada data konten di database.
+        </p>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
